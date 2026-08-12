@@ -7,6 +7,22 @@ class Router
     public array $getRoutes = [];
     public array $postRoutes = [];
 
+    public function obtenerUrlActual(): string
+    {
+        if (isset($_SERVER['PATH_INFO']) && $_SERVER['PATH_INFO'] !== '') {
+            return $_SERVER['PATH_INFO'];
+        }
+
+        $uri = $_SERVER['REQUEST_URI'] ?? '/';
+        $uri = parse_url($uri, PHP_URL_PATH) ?: $uri;
+
+        if ($uri === '') {
+            return '/';
+        }
+
+        return $uri;
+    }
+
     public function get($url, $fn)
     {
         $this->getRoutes[$url] = $fn;
@@ -19,7 +35,7 @@ class Router
 
     public function comprobarRutas()
     {
-        $url_actual = $_SERVER['PATH_INFO'] ?? '/';
+        $url_actual = $this->obtenerUrlActual();
         $method = $_SERVER['REQUEST_METHOD'];
 
         if ($method === 'GET') {
@@ -48,7 +64,7 @@ class Router
         $contenido = ob_get_clean(); // Limpia el Buffer
 
         //Utilizar el layout de acuerdo a la URL
-        $url_actual = $_SERVER['PATH_INFO'] ?? '/';
+        $url_actual = $this->obtenerUrlActual();
 
         if (str_contains($url_actual, '/admin')) {
             include_once __DIR__ . '/views/admin-layout.php';

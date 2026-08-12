@@ -39,13 +39,15 @@ class Email
             $mail->addAddress($this->email, $this->nombre);
             $mail->Subject = 'Confirma tu Cuenta';
 
+            $host = $_ENV['SERVER_HOST'] ?? $_ENV['HOST'] ?? 'http://localhost';
+
             // Set HTML
             $mail->isHTML(TRUE);
             $mail->CharSet = 'UTF-8';
 
             $contenido = '<html>';
             $contenido .= "<p><strong>Hola " . $this->nombre .  "</strong> Has Registrado Correctamente tu cuenta en DevWebCamp; pero es necesario confirmarla</p>";
-            $contenido .= "<p>Presiona aquí: <a href='" . $_ENV['HOST'] . "/confirmar-cuenta?token=" . $this->token . "'>Confirmar Cuenta</a>";
+            $contenido .= "<p>Presiona aquí: <a href='" . $host . "/confirmar-cuenta?token=" . $this->token . "'>Confirmar Cuenta</a>";
             $contenido .= "<p>Si tu no creaste esta cuenta; puedes ignorar el mensaje</p>";
             $contenido .= '</html>';
             $mail->Body = $contenido;
@@ -79,13 +81,15 @@ class Email
             $mail->addAddress($this->email, $this->nombre);
             $mail->Subject = 'Reestablece tu password';
 
+            $host = $_ENV['SERVER_HOST'] ?? $_ENV['HOST'] ?? 'http://localhost';
+
             // Set HTML
             $mail->isHTML(TRUE);
             $mail->CharSet = 'UTF-8';
 
             $contenido = '<html>';
             $contenido .= "<p><strong>Hola " . $this->nombre .  "</strong> Has solicitado reestablecer tu password, sigue el siguiente enlace para hacerlo.</p>";
-            $contenido .= "<p>Presiona aquí: <a href='" . $_ENV['HOST'] . "/reestablecer?token=" . $this->token . "'>Reestablecer Password</a>";
+            $contenido .= "<p>Presiona aquí: <a href='" . $host . "/reestablecer?token=" . $this->token . "'>Reestablecer Password</a>";
             $contenido .= "<p>Si tu no solicitaste este cambio, puedes ignorar el mensaje</p>";
             $contenido .= '</html>';
             $mail->Body = $contenido;

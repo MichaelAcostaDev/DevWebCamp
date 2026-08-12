@@ -14,7 +14,10 @@ function s($html): string
 }
 function pagina_actual($path): bool
 {
-    return str_contains($_SERVER['PATH_INFO'] ?? '/', $path) ? true : false;
+    $uri = $_SERVER['PATH_INFO'] ?? ($_SERVER['REQUEST_URI'] ?? '/');
+    $uri = parse_url($uri, PHP_URL_PATH) ?: $uri;
+
+    return str_contains($uri, $path) ? true : false;
 }
 function is_auth(): bool
 {
