@@ -4,7 +4,7 @@ namespace Model;
 
 class Hora extends ActiveRecord
 {
-    protected static $tabla = 'Horas';
+    protected static $tabla = 'horas';
     protected static $columnasDB = ['id', 'hora'];
 
     public $id;
