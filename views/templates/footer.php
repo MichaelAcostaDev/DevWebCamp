@@ -18,7 +18,7 @@
             <a class="menu-redes__enlace" rel="noopener noreferrer" target="_blank" href="https://tiktok.com/@maicolllllllllllllllllll">
                 <span class="menu-redes__ocultar">Tiktok</span>
             </a>
-            <a class="menu-redes__enlace" rel="noopener noreferrer" target="_blank" href="https://github.com/MichaelAcostaFreelancer">
+            <a class="menu-redes__enlace" rel="noopener noreferrer" target="_blank" href="https://github.com/MichaelAcostaDev">
                 <span class="menu-redes__ocultar">GitHub</span>
             </a>
         </nav>
