@@ -17,7 +17,7 @@ The project was built as a practical application of PHP, MVC, SQL, JavaScript, a
 * Event registration with different packages
 * Ticket generation
 * Gift selection for attendees
-* PayPal SDK payment integration
+* PayPal SDK payment integration (sandbox/test mode)
 * Administrative dashboard
 * User and registration management
 * Dynamic event information
@@ -89,25 +89,19 @@ The application also contains an administrative area for managing the platform's
 
 ## 🙋 Demo Accounts
 
-The deployed application includes demo accounts for testing the different user flows.
+Demo accounts must exist only in local or disposable test databases. This repository does not publish passwords or provide production administrator credentials.
 
-| Account              | Role          |
-| -------------------- | ------------- |
-| `correo@correo.com`  | Demo user     |
-| `correo2@correo.com` | Demo user     |
-| `correo3@correo.com` | Demo user     |
-| `admin@admin.com`    | Administrator |
+When creating test data, use unique credentials, confirm the application does not expose them publicly, and do not reuse them outside the test environment. The repository should never contain a known administrator password.
 
-**Password for all demo accounts:** `password`
+## 💳 Payment Status
 
-> These credentials are intended exclusively for testing the deployed demo.
+The PayPal integration is configured for **sandbox/testing** and must not be presented as live payment processing. It is not a production-ready payment flow: the PayPal button and capture are handled in the browser, and the server currently stores the returned package and payment identifiers without server-side PayPal verification.
+
+Before enabling real charges, use PayPal live credentials, implement server-side order creation and verification/capture, remove test redirects and test accounts, and comply with the applicable payment and security requirements.
 
 ## 🧐 Live Demo
 
-The project is deployed and available online.
-
-**Live Demo:**
-[Deployment link available in the repository]
+No public deployment URL is published in this repository. If a deployed instance exists, it must be listed only after confirming that demo credentials, test payment accounts, and production configuration are kept separate.
 
 ## ✅ Local Installation
 
@@ -196,6 +190,12 @@ This project allowed me to work with several concepts involved in building a com
 * Sass and BEM
 * Responsive web development
 * Deployment
+
+## 📚 Course Attribution and Ownership
+
+This project is based on a practical PHP course by [Juan Pablo De la Torre Valdez / Código con Juan](https://codigoconjuan.com/). The original course material and instructor-authored implementation provided the initial learning basis for the project.
+
+Michael Acosta adapted, implemented, documented, and customized this repository, including the project structure and MVC integration, authentication and registration flows, administrative features, database-driven views, frontend assets, and deployment setup. This attribution does not imply that every part of the code is an original independent implementation.
 
 ## 🧑‍💻 Author
 

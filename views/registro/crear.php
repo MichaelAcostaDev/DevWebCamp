@@ -85,7 +85,7 @@
                     .then(respuesta => respuesta.json())
                     .then(resultado => {
                         if (resultado.resultado) {
-                            actions.redirect('https://localhost:3000/finalizar-registro/conferencias');
+                            actions.redirect('/finalizar-registro/conferencias');
                         }
                     });
             });
@@ -130,7 +130,7 @@
                     .then(respuesta => respuesta.json())
                     .then(resultado => {
                         if (resultado.resultado) {
-                            actions.redirect('https://localhost:3000/finalizar-registro/conferencias');
+                            actions.redirect('/finalizar-registro/conferencias');
                         }
                     });
             });
